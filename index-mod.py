@@ -6,15 +6,16 @@ model_name = "Qwen/Qwen2.5-0.5B-Instruct"
 # Define a permanent cache folder inside your Google Drive
 cache_directory = "/content/drive/MyDrive/huggingface_cache"
 
-# Load the tokenizer and model locally using the Google Drive cache path
-tokenizer = AutoTokenizer.from_pretrained(model_name, cache_dir=cache_directory)
+# Force redownloading to repair the corrupted files in the Google Drive cache
+tokenizer = AutoTokenizer.from_pretrained(model_name, cache_dir=cache_directory, force_download=True)
 device = "cuda" if torch.cuda.is_available() else "cpu"
 
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
     torch_dtype="auto",
     device_map="auto",
-    cache_dir=cache_directory
+    cache_dir=cache_directory,
+    # force_download=True # to download for the first time and then to rely on Drive to save it
 )
 
 # Prepare the prompt
