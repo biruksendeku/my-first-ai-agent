@@ -5,7 +5,7 @@ output = ollama.chat(
     model="qwen2.5:1.5b",
     messages=[
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": "Why would someone become so fat?"},
+        {"role": "user", "content": "What's the weather in London?"},
     ],
     stream=False,
     max_tokens=200,
