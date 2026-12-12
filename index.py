@@ -9,6 +9,7 @@ output = ollama.chat(
     ],
     stream=False,
     max_tokens=200,
+    stop=["Observation:"],  # Let's stop before any actual function is called
     extra_body={"thinking": {"type": "disabled"}},
 )
 print(output.message.content)
