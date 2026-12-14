@@ -1,6 +1,3 @@
-# This system prompt is a bit more complex and actually contains the function description already appended.
-# Here we suppose that the textual description of the tools has already been appended.
-
 SYSTEM_PROMPT = """Answer the following questions as best you can. You have access to the following tools:
 
 get_weather: Get the current weather in a given location
