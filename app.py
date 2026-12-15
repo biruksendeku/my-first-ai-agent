@@ -1,16 +1,5 @@
 import argparse
-import json
-import re
-
-import ollama
-
-from tools.get_weather import get_weather
-from tools.parse_action import parse_action
 from run_agent import run_agent
-
-from utils.SYSTEM_PROMPT import SYSTEM_PROMPT
-
-MODEL = "qwen2.5:1.5b"
 
 
 def main() -> None:
