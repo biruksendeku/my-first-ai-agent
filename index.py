@@ -7,8 +7,7 @@ import urllib.request
 
 import ollama
 
-from SYSTEM_PROMPT import SYSTEM_PROMPT
-
+from utils.SYSTEM_PROMPT import SYSTEM_PROMPT
 
 MODEL = "qwen2.5:1.5b"
 
@@ -26,7 +25,9 @@ def get_weather(location: str) -> str:
         with urllib.request.urlopen(request, timeout=10) as response:
             data = json.load(response)
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as error:
-        raise RuntimeError(f"Could not retrieve weather for {location}: {error}") from error
+        raise RuntimeError(
+            f"Could not retrieve weather for {location}: {error}"
+        ) from error
 
     try:
         current = data["current_condition"][0]
@@ -43,7 +44,9 @@ def get_weather(location: str) -> str:
             f"(feels like {feels_like} C), humidity {humidity}%"
         )
     except (KeyError, IndexError, TypeError) as error:
-        raise RuntimeError("The weather service returned an unexpected response") from error
+        raise RuntimeError(
+            "The weather service returned an unexpected response"
+        ) from error
 
 
 def parse_action(response: str) -> dict | None:
