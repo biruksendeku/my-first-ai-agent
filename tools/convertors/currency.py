@@ -8,7 +8,7 @@ def usd_to_birr(amount: float) -> float:
     try:
         res = amount * current_exchange_rate
     except ValueError as err:
-        return f"Bad Value: {err}"
+        return f"Value Error: {err}"
     except Exception as err:
         return f"Unexpected Error: {err}"
     else:
