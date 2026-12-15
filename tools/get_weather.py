@@ -1,12 +1,9 @@
-from smolagents import tools
-
 import json
 import urllib.parse
 import urllib.error
 import urllib.request
 
 
-@tools
 def get_weather(location: str) -> str:
     """Get the current weather for a location using wttr.in."""
     encoded_location = urllib.parse.quote(location)

@@ -1,5 +1,4 @@
 import ollama
-from smolagents import tools
 
 from utils.SYSTEM_PROMPT import SYSTEM_PROMPT
 from tools.parse_action import parse_action
@@ -8,7 +7,6 @@ from tools.get_weather import get_weather
 MODEL = "qwen2.5:1.5b"
 
 
-@tools
 def run_agent(question: str) -> str:
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
